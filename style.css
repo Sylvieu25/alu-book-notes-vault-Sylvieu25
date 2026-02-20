@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f3f1f1;
+}
+
+a {
+  color: #072d17;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+/*=====================
+     skip link
+  =====================*/
+  .skip-link{
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    z-index: 100;
+  }   
+  .skip-link:focus{
+    top: 0;
+  }
+
+  /*=====================
+      header style
+    =====================*/
+    header {
+  background-color: #093609;
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column; /* Mobile-first: stack links */
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+
+header nav a {
+  color: #fff;
+  font-weight: bold;
+}
+/* ==========================
+   Main Content
+   ========================== */
+main {
+  padding: 16px;
+}
+
+section {
+  margin-bottom: 32px;
+}
+
+h2 {
+  margin-bottom: 12px;
+  color: #070a0c;
+}
+
+/* ==========================
+   Stats Dashboard
+   ========================== */
+.statistics {
+  margin-bottom: 8px;
+}
+
+/* ==========================
+   Records Table
+   ========================== */
+#table-records {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+#table-records th,
+#table-records td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+#table-records th {
+  background-color: #f0f0f0;
+}
+
+/* ==========================
+   Form Styles
+   ========================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+}
+
+form label {
+  font-weight: bold;
+}
+
+form input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+form button {
+  padding: 10px;
+  background-color: #0d3b1c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #25ac74;
+}
+
+/* ==========================
+   Footer Styles
+   ========================== */
+footer {
+  background-color: #f0f0f0;
+  text-align: center;
+  padding: 16px;
+  margin-top: 32px;
+}
+
+/* ==========================
+   Media Queries (Tablet & Desktop)
+   ========================== */
+
+/* Tablet (~768px) */
+@media (min-width: 768px) {
+  header nav ul {
+    flex-direction: row; /* Show nav links horizontally */
+    justify-content: center;
+  }
+
+  form {
+    max-width: 600px;
+  }
+}
+
+/* Desktop (~1024px) */
+@media (min-width: 1024px) {
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  #records-table th, #records-table td {
+    padding: 12px;
+  }
+}
+/* ==========================
+   Highlight Regex Matches
+   ========================== */
+mark {
+  background-color: #fffa65; 
+  color: #000;               
+  font-weight: bold;         
+  padding: 0 2px;            
+  border-radius: 2px;        
+}
+
+/* Optional: smooth transition for better UX */
+mark {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Optional: mobile-friendly table scroll */
+#table-records {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+  display: block;
+}
+
+/* Style for no-results row */
+.no-results {
+  text-align: center;
+  font-style: italic;
+  color: #555;
+}
+
+/* Mobile (<768px) -> Table becomes card view */
+@media (max-width: 768px) {
+  #table-records thead {
+    display: none; /* hide headers */
+  }
+
+  #table-records tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    background-color: #f9f9f9;
+  }
+
+  #table-records td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border: none;
+    border-bottom: 1px solid #eee;
+  }
+
+  #table-records td:last-child {
+    border-bottom: none;
+  }
+
+  #table-records td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    flex-basis: 40%;
+    color: #333;
+  }
+}
