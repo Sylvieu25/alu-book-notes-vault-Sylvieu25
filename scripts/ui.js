@@ -66,7 +66,7 @@ const defaultFormSubmit = (e) => {
 
 form.addEventListener('submit', defaultFormSubmit);
 
-/* ==== Render Books in Table ==== */
+/* ==== Render Books ==== */
 export const renderBooks = () => {
   tableBody.innerHTML = '';
 
@@ -171,6 +171,7 @@ tableBody.addEventListener('click', (e) => {
         tag: tagInput.value.trim(),
         dateAdded: dateInput.value
       });
+
       renderBooks();
       form.reset();
       form.onsubmit = defaultFormSubmit; // Restore add mode

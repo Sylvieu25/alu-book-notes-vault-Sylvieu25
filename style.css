@@ -1,3 +1,5 @@
+/* ==========================
+   Global Styles   ========================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -35,11 +37,11 @@ a:hover {
     top: 0;
   }
 
-  /*=====================
-      header style
-    =====================*/
-    header {
-  background-color: #093609;
+/* ==========================
+   Header
+   ========================== */
+header {
+  background-color: #293f29;
   color: #fff;
   padding: 16px;
   text-align: center;
@@ -62,6 +64,7 @@ header nav a {
   color: #fff;
   font-weight: bold;
 }
+
 /* ==========================
    Main Content
    ========================== */
@@ -92,6 +95,8 @@ h2 {
   width: 100%;
   border-collapse: collapse;
   margin-top: 12px;
+  overflow-x: auto;
+  display: block; /* For horizontal scroll on mobile */
 }
 
 #table-records th,
@@ -150,13 +155,24 @@ footer {
 }
 
 /* ==========================
-   Media Queries (Tablet & Desktop)
+   Highlight Regex Matches
    ========================== */
+mark {
+  background-color: #fffa65;
+  color: #000;
+  font-weight: bold;
+  padding: 0 2px;
+  border-radius: 2px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
-/* Tablet (~768px) */
+
+/* ==========================
+   Media Queries
+   ========================== */
 @media (min-width: 768px) {
   header nav ul {
-    flex-direction: row; /* Show nav links horizontally */
+    flex-direction: row;
     justify-content: center;
   }
 
@@ -172,11 +188,11 @@ footer {
     margin: 0 auto;
   }
 
-  #records-table th, #records-table td {
+  #table-records th,
+  #table-records td {
     padding: 12px;
   }
-}
-/* ==========================
+}/* ==========================
    Highlight Regex Matches
    ========================== */
 mark {
