@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book & Notes Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+      <h1>Book & Notes<br>Vault</h1>    
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="nav-item" data-view="records">
+        <span class="nav-icon">📋</span> Book Records
+      </div>
+      <div class="nav-item" data-view="add-form">
+        <span class="nav-icon">➕</span> Add Book
+      </div>
+      
+    </div>
+    <div class="sidebar-footer">
+      © 2026 Book & Notes Vault
+    </div>
+  </nav>
+
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="topbar-left">
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <div id="page-title">Dashboard</div>
+        <div class="topbar-breadcrumb">Book & Notes Vault</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-badge" id="topbar-count">0 books</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- DASHBOARD VIEW -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card green" aria-label="Total Books">
+          <div class="stat-label">Total Books</div>
+          <div class="stat-value" id="total-books">0</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-label">Total Pages</div>
+          <div class="stat-value" id="total-pages">0</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Top Tag</div>
+          <div class="stat-value" style="font-size:1.3rem;padding-top:6px" id="top-tag">—</div>
+          
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">Page Limit</div>
+          <div class="stat-value" id="max-pages-display">1000</div>
+         
+        </div>
+      </div>
+
+     
+
+      <!-- Recent books preview -->
+      <div class="section-header">
+        <span class="section-title">Recent Additions</span>
+        <button class="btn-add-nav" onclick="navigate('records')">View All</button>
+      </div>
+      <div class="table-wrap">
+        <table id="table-recent">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Pages</th>
+              <th>Tag</th>
+              <th>Date Added</th>
+            </tr>
+          </thead>
+          <tbody id="recent-tbody">
+            <tr class="no-results"><td colspan="5">No books yet. Add your first book!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RECORDS VIEW -->
+    <section class="view" id="view-records">
+      <div class="records-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search books (regex supported)" aria-label="Search books">
+        </div>
+        <button class="btn-add-nav" onclick="navigate('add-form')">+ Add Book</button>
+      </div>
+      <div class="table-wrap">
+        <table id="table-records">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Pages</th>
+              <th>Tag</th>
+              <th>Date Added</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADD / EDIT FORM VIEW -->
+    <section class="view" id="view-add-form">
+      <div class="form-card">
+        <div class="form-mode-badge" id="form-mode-badge">➕ Add Mode</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" placeholder="e.g. The Great Gatsby" required>
+          </div>
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" placeholder="e.g. F. Scott Fitzgerald" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pages">Pages</label>
+            <input type="number" id="pages" min="1" placeholder="e.g. 320" required>
+          </div>
+          <div class="form-group">
+            <label for="tag">Tag</label>
+            <input type="text" id="tag" placeholder="e.g. Fiction" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="dateAdded">Date Added</label>
+          <input type="date" id="dateAdded" required>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-submit" id="submit-btn">Save Book</button>
+          <button type="button" class="btn-cancel" id="cancel-btn" style="display:none">Cancel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" aria-live="assertive"></div>
+
+  <script src="scripts/dashboard.js"></script>
+  <script src="scripts/table.js"></script>
+  <script src="scripts/updates.js"></script>
+  <script src="scripts/nav.js"></script>
+  <script src="scripts/search.js"></script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>
